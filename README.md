@@ -22,9 +22,6 @@ volumes:
   plans:
 ```
 
-Open http://localhost:8080 (or http://SERVER-IP:8080 from a tablet). Projects are saved as JSON files in `./plans` next to the compose file.
-
-Update to the newest version: `docker compose pull && docker compose up -d`
 Open [http://localhost:8080](http://localhost:8080) on the Docker host. Run `docker compose down` to stop it. The `plans` volume retains projects across restarts and image updates. Back up that volume to preserve your projects and PDF backgrounds. It is a Docker-managed named volume, so a local `plans/` directory beside `compose.yaml` will not show the saved projects. Run `docker compose exec planner sh -c 'ls -la "$PLANNER_DATA"'` to list project files, or use **Open** in the app. If saving fails, check `docker compose logs planner`.
 
 On startup, the container copies its bundled `server.py` and `static/` files to `/config` and starts the app there. Each restart refreshes those app files from the image, overwriting local edits to those files. Compose mounts `config:/config` for the app files and `plans:/plans` for saved projects.
