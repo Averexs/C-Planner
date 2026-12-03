@@ -52,3 +52,10 @@ This editor models two-dimensional horizontal coverage sectors. The sectors exte
 ## Run outside Docker
 
 With Python 3.9 or newer and Poppler's `pdfinfo` and `pdftoppm` on the path, run `python server.py`. It listens on port 8080 on all interfaces and defaults to storing projects in `./data`. Set `PLANNER_DATA` to use a different storage directory.
+
+## Build from source
+
+    git clone https://github.com/Averexs/C-Planner.git
+    cd C-planner
+    # in docker-compose.yml, swap "image:" for "build: ."
+    docker compose up -d --build
